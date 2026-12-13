@@ -10,10 +10,6 @@ document.getElementById('voir-projet').addEventListener('click', function() {
   document.getElementById('secprojets').scrollIntoView({behavior:'smooth'});
 });
 
-document.getElementById('voir-doc').addEventListener('click', function() {
-  document.getElementById('secdoc').scrollIntoView({behavior:'smooth'});
-});
-
 document.getElementById('voir-contact').addEventListener('click', function() {
   document.getElementById('seccont').scrollIntoView({behavior:'smooth'});
 });

@@ -1,166 +1,150 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
-/* ================= CIEL ÉTOILÉ ANIMÉ (fond) ================= */
 :root {
-  --ciel-haut: #02030a;
-  --ciel-bas: #14233f;
-  --etoile: #ffffff;
-  --etoile-bleue: #cfe0ff;
-  --etoile-doree: #ffe8c2;
+    --fond-haut: #2b1d12;
+    --fond-bas: #4d3522;
+    --texte: aliceblue;
+    --muted: #d8d0c6;
+    --verre: rgba(50, 100, 180, .25);
+    --verre-fort: rgba(70, 110, 200, .35);
+    --bordure: rgba(240, 248, 255, .14);
+    --accent: #f2c57c;
+    --lueur: rgba(255, 255, 255, .4);
+    --rayon: 15px;
 }
 
-/* ===== Le fond : dégradé de nuit + lueurs (statique, donc gratuit) ===== */
-.ciel {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(70, 110, 200, .35), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 20% 30%, rgba(120, 60, 180, .15), transparent 70%),
-    linear-gradient(to bottom, var(--ciel-haut), var(--ciel-bas));
-}
-
-/* ===== Les couches d'étoiles =====
-   Un seul élément par couche : il glisse (transform) et scintille (opacity).
-   Ces deux animations sont gérées par le GPU : pas de repeinture, pas de flou. */
-.etoiles {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: calc(100% + var(--tile));   /* une tuile de marge pour boucler sans saut */
-  background-image: var(--motif);
-  background-size: var(--tile) var(--tile);
-  will-change: transform, opacity;
-  animation:
-    derive var(--duree-derive) linear infinite,
-    scintille var(--duree-scintille) ease-in-out infinite;
-}
-
-/* Décalage du scintillement entre les couches */
-.etoiles.moyennes { animation-delay: 0s, -3s; }
-.etoiles.grosses  { animation-delay: 0s, -1.5s; }
-
-/* Petites étoiles : lointaines, lentes */
-.etoiles.petites {
-  --tile: 300px;
-  --duree-derive: 120s;
-  --duree-scintille: 5s;
-  --motif:
-    radial-gradient(1px 1px at 20px 30px,   var(--etoile), transparent),
-    radial-gradient(1px 1px at 70px 180px,  var(--etoile), transparent),
-    radial-gradient(1px 1px at 130px 90px,  var(--etoile), transparent),
-    radial-gradient(1px 1px at 190px 250px, var(--etoile), transparent),
-    radial-gradient(1px 1px at 240px 40px,  var(--etoile), transparent),
-    radial-gradient(1px 1px at 280px 140px, var(--etoile), transparent),
-    radial-gradient(1px 1px at 40px 230px,  var(--etoile), transparent),
-    radial-gradient(1px 1px at 110px 270px, var(--etoile), transparent),
-    radial-gradient(1px 1px at 160px 20px,  var(--etoile), transparent),
-    radial-gradient(1px 1px at 215px 175px, var(--etoile), transparent);
-}
-
-/* Étoiles moyennes */
-.etoiles.moyennes {
-  --tile: 400px;
-  --duree-derive: 80s;
-  --duree-scintille: 7s;
-  --motif:
-    radial-gradient(1.5px 1.5px at 50px 60px,   var(--etoile-bleue), transparent),
-    radial-gradient(1.5px 1.5px at 150px 320px, var(--etoile),       transparent),
-    radial-gradient(1.5px 1.5px at 230px 120px, var(--etoile-bleue), transparent),
-    radial-gradient(1.5px 1.5px at 320px 260px, var(--etoile),       transparent),
-    radial-gradient(1.5px 1.5px at 360px 30px,  var(--etoile-bleue), transparent),
-    radial-gradient(1.5px 1.5px at 90px 210px,  var(--etoile),       transparent),
-    radial-gradient(1.5px 1.5px at 280px 370px, var(--etoile-bleue), transparent);
-}
-
-/* Grosses étoiles : proches, plus rapides */
-.etoiles.grosses {
-  --tile: 550px;
-  --duree-derive: 50s;
-  --duree-scintille: 4s;
-  --motif:
-    radial-gradient(2px 2px at 100px 80px,  var(--etoile-doree), transparent),
-    radial-gradient(2px 2px at 300px 400px, var(--etoile),       transparent),
-    radial-gradient(2px 2px at 460px 190px, var(--etoile-doree), transparent),
-    radial-gradient(2px 2px at 210px 500px, var(--etoile-bleue), transparent),
-    radial-gradient(2px 2px at 520px 470px, var(--etoile),       transparent);
-}
-
-/* Dérive : on décale d'exactement une tuile → boucle parfaitement continue */
-@keyframes derive {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(calc(var(--tile) * -1), 0, 0); }
-}
-
-/* Scintillement doux */
-@keyframes scintille {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: .45; }
-}
-
-/* ===== Étoiles filantes ===== */
-.filante {
-  position: absolute;
-  width: 140px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #fff, rgba(255, 255, 255, 0));
-  transform-origin: left center;
-  opacity: 0;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  animation: filante 9s linear infinite;
-}
-.filante.f1 { top: 8%;  left: 85%; animation-delay: 1s; }
-.filante.f2 { top: 25%; left: 60%; animation-delay: 4.5s; animation-duration: 12s; }
-.filante.f3 { top: 5%;  left: 40%; animation-delay: 8s;   animation-duration: 15s; }
-
-@keyframes filante {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(-45deg); }
-  1.5% { opacity: 1; }
-  6%   { opacity: 1; }
-  10%  { opacity: 0; transform: translate3d(-450px, 450px, 0) rotate(-45deg); }
-  100% { opacity: 0; transform: translate3d(-450px, 450px, 0) rotate(-45deg); }
-}
-
-/* Accessibilité : on coupe les animations si l'utilisateur le demande */
-@media (prefers-reduced-motion: reduce) {
-  .etoiles { animation: none; }
-  .filante { display: none; }
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
     isolation: isolate;
-    background-color: var(--ciel-haut);
-    color: aliceblue;
+    background: linear-gradient(160deg, var(--fond-haut) 0%, var(--fond-bas) 100%) fixed;
+    color: var(--texte);
     font-family: "Inter", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-
-.projets-scolaires {
-    box-sizing: border-box;
+/* Bouton retour à l'accueil */
+.return {
     width: min(100%, 60rem);
     margin-inline: auto;
-    padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+    padding: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 4vw, 3rem) 0;
+}
+
+#return-button {
+    background-color: var(--verre);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+#return-button a {
+    display: inline-block;
+    padding: .55rem 1.1rem;
+    color: var(--texte);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+#return-button:hover,
+#return-button:focus-within {
+    background-color: var(--verre-fort);
+    box-shadow: 0 15px 25px var(--lueur);
+}
+
+#return-button:focus-within {
+    outline: 2px solid var(--texte);
+    outline-offset: 3px;
+}
+
+/* Liste des projets scolaires */
+.projets-scolaires {
+    width: min(100%, 64rem);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem);
 }
 
 .projets-scolaires h1 {
-    margin: 0 0 clamp(2rem, 5vw, 4rem);
+    margin: 0 0 clamp(2.5rem, 6vw, 4rem);
     text-align: center;
     overflow-wrap: anywhere;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
+/* Une carte par projet */
+.projets-scolaires > div {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: var(--verre);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    margin-bottom: 1.25rem;
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+
+.projets-scolaires > div:hover {
+    background-color: var(--verre-fort);
+    box-shadow: 0 15px 25px var(--lueur);
 }
 
 .projets-scolaires p {
     margin: 0;
-    line-height: 1.5;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-.projet1 {
-    background-color: rgba(50, 100, 180, .25);
+/* Lien « Voir le projet » en pilule */
+.projets-scolaires > div a {
+    align-self: flex-start;
+    padding: .5rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+.projets-scolaires > div a:hover,
+.projets-scolaires > div a:focus-visible {
+    background-color: var(--accent);
+    color: var(--fond-haut);
+    outline: none;
+}
+
+@media (min-width: 760px) {
+    .projets-scolaires {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1.25rem;
+        row-gap: 1.25rem;
+    }
+
+    .projets-scolaires h1 {
+        grid-column: 1 / -1;
+    }
+
+    .projets-scolaires > div {
+        margin-bottom: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+    }
 }

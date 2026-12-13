@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Méthode de veille et veille technologique de Yacine Bensassi : l'IA, la mémoire, les composants et la concurrence.">
+<title>Méthode de veille — Yacine Bensassi</title>
+<link rel="stylesheet" href="styles-5.css">
+</head>
+<body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="return">
+    <button id="return-button">
+        <a href="../index.html" target="_self" rel="noopener">Retour à l'accueil</a>
+    </button>
+</div>
+
+<header class="bar">
+    <span class="logo">Yacine Bensassi</span>
+    <nav aria-label="Pages">
+        <a href="#methode">Méthode de veille</a>
+        <a href="#veille">Veille technologique</a>
+    </nav>
+</header>
+
+<main id="contenu">
+
+    <section id="methode" class="page">
+        <h1>Méthode de veille</h1>
+        <p class="lead">Faire de la veille, c'est suivre régulièrement ce qui change dans mon domaine. Je m'y prends de deux façons, qui se complètent.</p>
+
+        <div class="lanes">
+            <article class="card">
+                <span class="tag">PUSH</span>
+                <h3>L'information vient à moi</h3>
+                <p>Je n'ai rien à chercher : les informations arrivent d'elles-mêmes.</p>
+                <ul>
+                    <li>Newsletters reçues par e-mail</li>
+                    <li>Alertes Google sur des mots-clés</li>
+                    <li>Flux RSS, qui listent les nouveaux articles d'un site</li>
+                    <li>Notifications de sites ou d'applications</li>
+                </ul>
+                <p class="meta">Avantage : rapide, on ne rate rien. Limite : beaucoup de bruit.</p>
+            </article>
+            <article class="card">
+                <span class="tag">PULL</span>
+                <h3>Je vais chercher l'information</h3>
+                <p>C'est moi qui décide où aller et quoi lire.</p>
+                <ul>
+                    <li>Sites spécialisés et médias technologiques</li>
+                    <li>Documentation officielle (Google, Microsoft, etc.)</li>
+                    <li>Blogs professionnels</li>
+                    <li>Rapports et publications techniques</li>
+                </ul>
+                <p class="meta">Avantage : information fiable et approfondie. Limite : cela demande du temps.</p>
+            </article>
+        </div>
+
+        <h2>Des informations brutes à la veille publiée</h2>
+        <ol class="etapes">
+            <li><h3>Collecter</h3><p>Je rassemble ce qui arrive (PUSH) et ce que je trouve (PULL) au même endroit.</p></li>
+            <li><h3>Trier</h3><p>J'écarte ce qui n'a pas de rapport avec mon sujet, ou ce qui ne vient pas d'une source fiable.</p></li>
+            <li><h3>Analyser</h3><p>Je lis l'article d'origine, je vérifie les chiffres et je me demande ce que cela change concrètement.</p></li>
+            <li><h3>Sélectionner</h3><p>Je garde ce qui est récent, fiable et utile, et je le publie avec mon analyse.</p></li>
+        </ol>
+
+        <h2>Un exemple</h2>
+        <div class="exemple">
+            <p>Pour une actualité comme TurboQuant, une alerte Google peut la signaler (PUSH). Ensuite, je vais lire l'article de Google Research (PULL) pour vérifier ce qui est mesuré et ce qui est annoncé. C'est cette étape d'analyse qui permet d'écrire une veille fiable.</p>
+        </div>
+    </section>
+
+    <section id="veille" class="page" hidden>
+        <h1>Veille technologique</h1>
+        <p class="lead">Veille sur la mémoire de l'IA : technologies de compression, pénurie de composants, consommation énergétique et concurrence entre pays et entreprises.</p>
+        <div class="filtres" id="filtres"></div>
+        <div id="liste"></div>
+    </section>
+
+</main>
+
+<footer>© Yacine Bensassi · Veille technologique · BTS SIO SLAM · 2026</footer>
+
+<script>
+const VEILLE = [
+    {
+        titre: "Colibri : faire tourner un grand modèle d'IA sur un PC sans GPU dédié",
+        date: "2026-09",
+        categorie: "Entreprises et particuliers",
+        source: "Projet open source JustVugg (GitHub)",
+        lien: "https://github.com/JustVugg/colibri",
+        resume: "Colibri est un moteur d'inférence open source, écrit en C, qui fait tourner de très grands modèles de langage de type Mixture-of-Experts sur le matériel déjà disponible. Il répartit les poids du modèle entre la RAM, le SSD (NVMe) et, si on en a une, la carte graphique.",
+        points: [
+            "Selon les articles qui le présentent, le projet fait tourner GLM-5.2 (744 milliards de paramètres) avec environ 25 Go de mémoire système, sans carte graphique dédiée.",
+            "Principe : les experts les plus utilisés restent en mémoire rapide, les autres sont lus depuis le SSD quand on en a besoin.",
+            "Le moteur fonctionne sous Linux, macOS et Windows 11 (sans WSL) et ne demande pas Python à l'exécution.",
+            "Le modèle est compressé en int4 pour tenir en mémoire, ce qui peut dégrader la qualité des réponses, selon des utilisateurs de la communauté."
+        ],
+        analyse: "Ce projet montre qu'on peut tester de très grands modèles sans acheter de GPU coûteux. Le compromis est probablement la vitesse : le moteur lit souvent sur le disque, ce qui doit ralentir la génération. Les chiffres de vitesse restent à vérifier avant de conclure.",
+        consequences: "Pour un particulier ou une petite structure, cela permet de garder ses données en local, sans abonnement à un service cloud. Pour une entreprise, c'est une piste pour tester des modèles en interne, mais le temps de réponse limite les usages en temps réel.",
+        sources: [
+            { nom: "Tom's Hardware : présentation de Colibrì", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/colibri-proof-of-concept-gains-frontier-level-1-5-tb-ai-model-novel-approach-runs-on-only-25gb-of-ram-and-shows-promise-for-local-ai-setups" },
+            { nom: "AI/TLDR : fiche de l'outil (version 1.11.0, 13 septembre 2026)", url: "https://ai-tldr.dev/fr/tools/colibri/" }
+        ]
+    },
+        {
+            titre: "TurboQuant : Google compresse le cache des modèles de langage",
+            date: "2026-03",
+            categorie: "Intelligence artificielle",
+            source: "Google Research",
+            lien: "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
+            resume: "Google Research présente TurboQuant, une méthode de compression du cache KV des grands modèles de langage. Ce cache grandit avec la longueur du contexte et peut devenir le principal consommateur de mémoire GPU pendant la génération de texte.",
+            points: [
+                "Réduction de la mémoire du cache KV d'au moins 6 fois, sans ré-entraînement, selon Google.",
+                "Le gain de 8 fois concerne le calcul des logits d'attention sur GPU H100, pas la vitesse globale de génération.",
+                "Plusieurs implémentations indépendantes déconseillent la correction QJL pour le cache KV : la version sans QJL donnerait de meilleurs résultats."
+            ],
+            analyse: "Cette technique ne réduit pas la demande en matériel, mais elle permet de servir plus d'utilisateurs ou des contextes plus longs avec la même mémoire. Le gain de mémoire semble solide ; le gain de vitesse dépend du matériel et de la mise en œuvre.",
+            consequences: "Pour un fournisseur de services IA, une compression de ce type peut baisser le coût par requête. Si la demande augmente au même rythme, la pression sur la mémoire ne diminue pas pour autant (effet Jevons).",
+            sources: [
+                { nom: "vLLM : étude de performances de TurboQuant", url: "https://vllm-project.github.io/2026/05/11/turboquant.html" },
+                { nom: "Article scientifique (arXiv)", url: "https://arxiv.org/abs/2504.19874" }
+            ]
+        },
+        {
+            titre: "La mémoire HBM absorbe la production de DRAM",
+            date: "2026-01",
+            categorie: "Composants et mémoire",
+            source: "S&P Global Market Intelligence",
+            lien: "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/01/ai-memory-boom-squeezes-legacy-dram-supply-pushing-prices-higher",
+            resume: "Les fabricants de mémoire (Samsung, SK Hynix, Micron) déplacent leurs capacités de production vers la HBM, une mémoire empilée destinée aux accélérateurs IA. La DRAM classique, utilisée dans les PC, les smartphones et les serveurs courants, se raréfie.",
+            points: [
+                "La HBM coûte environ trois fois plus cher à produire que la DRAM standard et représente 50 % ou plus du coût d'un GPU packagé, selon SemiAnalysis.",
+                "Selon TrendForce, les prix des DRAM classiques ont bondi d'environ 90 à 95 % au premier trimestre 2026.",
+                "Micron a quitté le marché de la mémoire grand public pour se concentrer sur les clients entreprises et IA."
+            ],
+            analyse: "Le problème est d'abord industriel : une usine qui produit de la HBM ne produit pas de DRAM classique. Les ordinateurs et téléphones grand public en subissent donc le contrecoup.",
+            consequences: "Hausse des coûts d'achat de serveurs et de postes de travail pour les entreprises, budgets informatiques plus tendus, marges plus élevées pour les fabricants de mémoire. Les nouvelles usines ne réduiront la pression qu'à moyen terme.",
+            sources: [
+                { nom: "TrendForce, via Motley Fool (octobre 2026)", url: "https://www.fool.com/investing/2026/10/14/as-ai-devours-memory-chips-the-companies-that-make/" },
+                { nom: "IEEE Spectrum : la pénurie de DRAM", url: "https://spectrum.ieee.org/dram-shortage" },
+                { nom: "Network World : hausse des prix de la mémoire en 2026", url: "https://www.networkworld.com/article/4113772/samsung-warns-of-memory-shortages-driving-industry-wide-price-surge-in-2026.html" }
+            ]
+        },
+        {
+            titre: "Les data centers vont doubler leur consommation électrique d'ici 2030",
+            date: "2026-11",
+            categorie: "Infrastructures et énergie",
+            source: "Agence internationale de l'énergie (AIE)",
+            lien: "https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary",
+            resume: "Le rapport « Key Questions on Energy and AI » de l'AIE fait le point sur la consommation électrique des data centers, qui progresse fortement sous l'effet de l'IA.",
+            points: [
+                "La consommation électrique des data centers a augmenté de 17 % en 2025, celle des data centers dédiés à l'IA de 50 %.",
+                "Projection centrale : de 485 TWh en 2025 à environ 950 TWh en 2030, soit environ 3 % de la demande mondiale.",
+                "L'énergie par tâche IA baisse rapidement, mais les usages gourmands, comme les agents IA, se multiplient.",
+                "Aux États-Unis, les moratoires locaux sur les data centers ont été près de cinq fois plus nombreux pendant les sept premiers mois de 2026 que sur toute l'année 2025."
+            ],
+            analyse: "L'efficacité progresse, mais elle profite surtout à de nouveaux usages. Le frein principal n'est plus seulement technologique : il devient l'électricité, le foncier et l'eau.",
+            consequences: "Pour les entreprises, le coût de l'énergie et les délais de raccordement au réseau deviennent des critères de choix pour héberger des services IA.",
+            sources: []
+        },
+        {
+            titre: "Nvidia perd du terrain face à Huawei sur le marché chinois",
+            date: "",
+            categorie: "Concurrence internationale",
+            source: "IDC, via The Standard",
+            lien: "https://www.thestandard.com.hk/innovation/article/345296/Nvidias-China-AI-chip-share-falls-as-Huawei-closes-gap-report-finds",
+            resume: "Selon le cabinet IDC, la part de Nvidia dans les accélérateurs IA vendus en Chine tombe à 34 % au premier semestre 2026, tandis que Huawei atteint 28 %, dans le contexte des restrictions américaines à l'exportation.",
+            points: [
+                "Nvidia a expédié 678 000 accélérateurs en Chine, soit 44 % de moins qu'un an plus tôt.",
+                "Huawei en a expédié 572 000, contre plus de 300 000 un an plus tôt.",
+                "La compétition se déplace du niveau de la puce vers celui du système complet, c'est-à-dire la capacité à faire travailler des milliers de puces ensemble."
+            ],
+            analyse: "Les restrictions à l'exportation réduisent les ventes de Nvidia en Chine, mais elles poussent aussi la Chine à développer ses propres puces. Le résultat à long terme reste incertain.",
+            consequences: "Pour les entreprises chinoises, la dépendance aux puces américaines diminue. Pour Nvidia, un marché que son PDG chiffre à 50 milliards de dollars échappe en partie à l'entreprise.",
+            sources: []
+        },
+        {
+            titre: "Faut-il assouplir les contrôles sur les puces IA ? Deux lectures opposées",
+            date: "2026-06",
+            categorie: "Concurrence internationale",
+            source: "Brookings Institution",
+            lien: "https://www.brookings.edu/articles/ball-games-over-the-us-is-out-of-the-ai-chip-market-in-China/",
+            resume: "Dans un commentaire de juin 2026, Brookings estime que les États-Unis ont largement perdu le marché chinois des puces IA. Le Council on Foreign Relations (CFR) défend au contraire le maintien des contrôles, en soulignant le retard technique de Huawei.",
+            points: [
+                "Brookings : les entreprises américaines ne dominent plus le marché chinois, mais gardent un avantage sur les marchés mondiaux.",
+                "CFR : Huawei reste contraint par la fabrication en 7 nm de SMIC et prend du retard sur Nvidia.",
+                "Le Remote Access Security Act, qui étendrait les contrôles à l'accès distant aux puces, a été adopté par la Chambre des représentants en janvier 2026 ; le Sénat ne s'est pas encore prononcé.",
+                "Les contournements existent : contrebande de puces et location de capacité de calcul dans des data centers de pays tiers."
+            ],
+            analyse: "Les deux positions reposent sur des faits réels. La question est de savoir si les contrôles freinent durablement la Chine ou s'ils accélèrent son autonomie. Je ne tranche pas, car les chiffres de 2026 restent contradictoires.",
+            consequences: "Pour les entreprises du secteur, l'incertitude réglementaire complique les investissements. Pour les États, le choix entre protection technologique et accès au marché reste ouvert.",
+            sources: [
+                { nom: "CFR : la Chine a un déficit de puces IA", url: "https://cfr.org/articles/chinas-ai-chip-deficit-why-huawei-cant-catch-nvidia-and-us-export-controls-should-remain" }
+            ]
+        },
+        {
+            titre: "Les modèles locaux rattrapent les modèles hébergés dans le cloud",
+            date: "2026-04",
+            categorie: "Entreprises et particuliers",
+            source: "Engadget, d'après le classement Artificial Analysis",
+            lien: "https://www.engadget.com/2307701/pc-hardware-needed-run-local-ai-model/",
+            resume: "Les modèles qu'on peut faire tourner sur un ordinateur personnel se rapprochent des meilleurs modèles hébergés dans le cloud, grâce à la quantification et à l'amélioration des modèles compacts.",
+            points: [
+                "Selon le classement Artificial Analysis d'avril 2026, Qwen3.5 27B (Alibaba) obtient le même score que GPT-5 en réglage moyen.",
+                "Gemma 4 31B (Google) obtient 39 points sur le même indice.",
+                "La quantification réduit la précision des poids pour tenir en mémoire, avec un compromis sur les tâches les plus complexes."
+            ],
+            analyse: "Pour un particulier ou une petite structure, l'IA locale devient une option réaliste pour les tâches courantes, avec plus de confidentialité. Pour les tâches les plus exigeantes, le cloud reste nécessaire.",
+            consequences: "Les entreprises peuvent répartir leurs usages : un modèle local pour les données sensibles ou les requêtes simples, un service cloud pour les cas complexes. Cela réduit la dépendance aux grands fournisseurs.",
+            sources: []
+        }
+    ];
+
+
+(() => {
+    const $ = s => document.querySelector(s);
+
+    const h = (tag, attrs = {}, ...enfants) => {
+        const noeud = document.createElement(tag);
+        for (const [cle, valeur] of Object.entries(attrs)) {
+            if (valeur === false || valeur == null) continue;
+            if (cle === 'class') noeud.className = valeur;
+            else noeud.setAttribute(cle, valeur === true ? '' : valeur);
+        }
+        enfants.flat().forEach(enfant => {
+            if (enfant !== false && enfant != null) noeud.append(enfant instanceof Node ? enfant : String(enfant));
+        });
+        return noeud;
+    };
+
+    const dateLisible = d => {
+        if (!d) return 'date à compléter';
+        const [annee, mois] = d.split('-');
+        return new Date(+annee, +mois - 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+    };
+
+    const COULEURS = ['#ffd6a5', '#a9c7ff', '#f5b7d9', '#b8f2e6', '#c9b6ff', '#ffe9a8'];
+
+    let filtre = 'all';
+
+    function renderVeille() {
+        const categories = [...new Set(VEILLE.map(v => v.categorie))];
+        const options = [['all', 'Toutes'], ...categories.map(c => [c, c])];
+        $('#filtres').replaceChildren(...options.map(([val, libelle]) =>
+            h('button', { type: 'button', class: 'chip', 'aria-pressed': String(val === filtre), 'data-val': val }, libelle)));
+        $('#filtres').onclick = e => {
+            const b = e.target.closest('[data-val]');
+            if (b) { filtre = b.dataset.val; renderVeille(); }
+        };
+
+        const liste = VEILLE
+            .filter(v => filtre === 'all' || v.categorie === filtre)
+            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        $('#liste').replaceChildren(...(liste.length
+            ? liste.map(v => actualite(v, COULEURS[categories.indexOf(v.categorie) % COULEURS.length]))
+            : [h('p', { class: 'todo' }, 'Aucune actualité dans cette catégorie pour le moment.')]));
+    }
+
+    function actualite(v, couleur) {
+        return h('article', { class: 'news', style: `border-left-color: ${couleur}` },
+            h('details', {},
+                h('summary', {},
+                    h('span', { class: 'news-title' }, v.titre),
+                    h('span', { class: 'meta' }, `${v.categorie}, ${v.source}, ${dateLisible(v.date)}`)
+                ),
+                h('div', { class: 'news-body' },
+                    h('p', {}, v.resume),
+                    h('h4', {}, 'Points importants'),
+                    h('ul', {}, v.points.map(p => h('li', {}, p))),
+                    h('h4', {}, 'Mon analyse'),
+                    h('p', { class: v.analyse ? '' : 'todo' }, v.analyse || 'À rédiger.'),
+                    h('h4', {}, 'Conséquences pour les entreprises'),
+                    h('p', { class: v.consequences ? '' : 'todo' }, v.consequences || 'À rédiger.'),
+                    h('h4', {}, 'Sources'),
+                    h('ul', {}, [{ nom: `${v.source} (article original)`, url: v.lien }, ...(v.sources || [])]
+                        .map(s => h('li', {}, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.nom))))
+                )
+            ));
+    }
+
+    // Affiche la page demandée par l'ancre (#methode ou #veille)
+    function afficherPage() {
+        const id = location.hash === '#veille' ? 'veille' : 'methode';
+        document.querySelectorAll('.page').forEach(s => { s.hidden = s.id !== id; });
+        document.querySelectorAll('nav a').forEach(a => {
+            if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+        });
+        document.title = (id === 'veille' ? 'Veille technologique' : 'Méthode de veille') + ' — Yacine Bensassi';
+        if (id === 'veille') renderVeille();
+        window.scrollTo(0, 0);
+    }
+
+    window.addEventListener('hashchange', afficherPage);
+    afficherPage();
+})();
+</script>
+</body>
+</html>

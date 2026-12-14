@@ -250,9 +250,21 @@ const VEILLE = [
             if (b) { filtre = b.dataset.val; renderVeille(); }
         };
 
-        const liste = VEILLE
-            .filter(v => filtre === 'all' || v.categorie === filtre)
-            .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const ordreTitres = [
+    "TurboQuant : Google compresse le cache des modèles de langage",
+    "Colibri : faire tourner un grand modèle d'IA sur un PC sans GPU dédié",
+    "Les modèles locaux rattrapent les modèles hébergés dans le cloud",
+    "La mémoire HBM absorbe la production de DRAM",
+    "Les data centers vont doubler leur consommation électrique d'ici 2030",
+    "Nvidia perd du terrain face à Huawei sur le marché chinois",
+    "Faut-il assouplir les contrôles sur les puces IA ? Deux lectures opposées"
+];
+
+const liste = VEILLE
+    .filter(v => filtre === 'all' || v.categorie === filtre)
+    .sort((a, b) =>
+        ordreTitres.indexOf(a.titre) - ordreTitres.indexOf(b.titre)
+    );
         $('#liste').replaceChildren(...(liste.length
             ? liste.map(v => actualite(v, COULEURS[categories.indexOf(v.categorie) % COULEURS.length]))
             : [h('p', { class: 'todo' }, 'Aucune actualité dans cette catégorie pour le moment.')]));
@@ -280,21 +292,32 @@ const VEILLE = [
             ));
     }
 
-    // Affiche la page demandée par l'ancre (#methode ou #veille)
-    function afficherPage() {
-        const id = location.hash === '#veille' ? 'veille' : 'methode';
-        document.querySelectorAll('.page').forEach(s => { s.hidden = s.id !== id; });
-        document.querySelectorAll('nav a').forEach(a => {
-            if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page');
-            else a.removeAttribute('aria-current');
-        });
-        document.title = (id === 'veille' ? 'Veille technologique' : 'Méthode de veille') + ' — Yacine Bensassi';
-        if (id === 'veille') renderVeille();
-        window.scrollTo(0, 0);
-    }
+// Affiche la page demandée par l'ancre (#methode ou #veille)
+// Par défaut, la page Veille technologique s'affiche.
+function afficherPage() {
+    const id = location.hash === '#methode' ? 'methode' : 'veille';
 
-    window.addEventListener('hashchange', afficherPage);
-    afficherPage();
+    document.querySelectorAll('.page').forEach(s => {
+        s.hidden = s.id !== id;
+    });
+
+    document.querySelectorAll('nav a').forEach(a => {
+        if (a.getAttribute('href') === '#' + id) {
+            a.setAttribute('aria-current', 'page');
+        } else {
+            a.removeAttribute('aria-current');
+        }
+    });
+
+    document.title = (id === 'veille' ? 'Veille technologique' : 'Méthode de veille') + ' — Yacine Bensassi';
+
+    if (id === 'veille') renderVeille();
+
+    window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', afficherPage);
+afficherPage();
 })();
 </script>
 </body>

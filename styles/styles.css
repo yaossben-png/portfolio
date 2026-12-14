@@ -569,7 +569,6 @@ gap: 30px;
     margin-bottom: 100px;
 }
 .E5{ 
-    margin-right: 50px;
     padding: 10px;
      position: relative;
   justify-content: center;
@@ -582,6 +581,40 @@ display: flex;
     height: max-content;
     width: max-content;
     box-sizing:border-box ;
+    cursor: pointer;
+     transition: fiter 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.arborescence{
+     position: relative;
+  justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+display: flex;
+margin:0 auto;
+    background-color:  rgba(50, 100, 180, .25);
+    border: none;
+    border-radius:15px;
+    height: max-content;
+    width: max-content;
+    box-sizing:border-box ;
+    padding: 10px;
+    cursor: pointer;
+     transition: fiter 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.mcd{
+     position: relative;
+  justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+display: flex;
+margin:0 auto;
+    background-color:  rgba(50, 100, 180, .25);
+    border: none;
+    border-radius:15px;
+    height: max-content;
+    width: max-content;
+    box-sizing:border-box ;
+    padding: 10px;
     cursor: pointer;
      transition: fiter 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 }
@@ -616,6 +649,13 @@ margin:0 auto;
     .rapportstage:hover{
     background-color: rgba(70, 110, 200, .35);
     box-shadow: 0px 15px 25px rgba(255, 255, 255, 0.4);}
+    .arborescence:hover{
+    background-color: rgba(70, 110, 200, .35);
+    box-shadow: 0px 15px 25px rgba(255, 255, 255, 0.4);}
+    .mcd:hover{
+    background-color: rgba(70, 110, 200, .35);
+    box-shadow: 0px 15px 25px rgba(255, 255, 255, 0.4);}
+
 .incontact{
 position: relative;
 justify-content: center;
